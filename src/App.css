@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&display=swap');
+
+:root {
+  --red:    #ff2d55;
+  --pink:   #ff69b4;
+  --dark:   #1a0010;
+  --yellow: #ffe600;
+  --white:  #fff8f9;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Comic Neue', cursive;
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--dark);
+  transition: background 0.7s ease;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='28' font-size='26'%3E%F0%9F%92%98%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+/* ── PROGRESS ────────────────────────────────────────────── */
+.progress-track {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  z-index: 200;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--pink));
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--pink);
+}
+.progress-label {
+  position: absolute; right: 10px; top: 11px;
+  font-family: 'Bangers', cursive;
+  font-size: 0.75rem; letter-spacing: 1px;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── FLOATING HEARTS ─────────────────────────────────────── */
+.hearts-bg {
+  position: fixed; inset: 0;
+  pointer-events: none; overflow: hidden; z-index: 0;
+}
+.heart-float {
+  position: absolute; bottom: -60px;
+  opacity: 0.13;
+  animation: floatUp linear infinite;
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0)       rotate(0deg);   opacity: 0.13; }
+  80%  {                                                 opacity: 0.13; }
+  100% { transform: translateY(-115vh)  rotate(360deg); opacity: 0;    }
+}
+
+/* ── SCREEN ──────────────────────────────────────────────── */
+.screen-wrapper { position: relative; z-index: 1; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.screen {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100vh;
+  padding: 5rem 1.2rem 2.5rem;
+  text-align: center; gap: 0.5rem;
+}
+.col-center { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.fade-in    { animation: fadeIn 0.4s ease; }
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  letter-spacing: 4px; line-height: 1;
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #6a001a;
+}
+h2 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 var(--red);
+}
+p { font-size: clamp(0.95rem, 2.5vw, 1.3rem); max-width: 600px; line-height: 1.6; }
+.subtitle { color: rgba(255,248,249,0.85); }
+
+/* ── GLITCH ──────────────────────────────────────────────── */
+.glitch { position: relative; color: var(--pink); }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  font-family: 'Bangers', cursive;
+  font-size: inherit; letter-spacing: inherit; line-height: inherit;
+}
+.glitch::before {
+  color: var(--red); left: 2px;
+  animation: glitch1 3s infinite;
+  clip-path: polygon(0 20%, 100% 20%, 100% 35%, 0 35%);
+}
+.glitch::after {
+  color: #00ffff; left: -2px;
+  animation: glitch2 3s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%);
+}
+@keyframes glitch1 {
+  0%,94%,100% { transform: translate(0); }
+  95% { transform: translate(-3px, 1px); }
+  97% { transform: translate(3px, -1px); }
+}
+@keyframes glitch2 {
+  0%,96%,100% { transform: translate(0); }
+  97% { transform: translate(3px, 1px); }
+  99% { transform: translate(-3px, -1px); }
+}
+
+/* ── SVG MEME FACES ──────────────────────────────────────── */
+.meme-svg {
+  width: 200px;
+  height: 200px;
+  max-width: 80vw;
+  filter: drop-shadow(0 0 18px rgba(255, 105, 180, 0.45));
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 3px solid var(--pink);
+  padding: 4px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.meme-svg:hover { transform: scale(1.07) rotate(-3deg); }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  background: var(--red); color: white;
+  border: none; padding: 0.9rem 2.2rem;
+  font-family: 'Bangers', cursive; font-size: 1.7rem; letter-spacing: 2px;
+  cursor: pointer; border-radius: 12px; margin: 0.4rem;
+  box-shadow: 4px 4px 0 #7a0020;
+  transition: transform 0.1s, box-shadow 0.1s;
+  line-height: 1;
+}
+.btn:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #7a0020; }
+.btn:active { transform: translate(2px, 2px);  box-shadow: 2px 2px 0 #7a0020; }
+.btn:disabled { opacity: 0.45; cursor: default; transform: none !important; }
+
+.btn.pink   { background: var(--pink);   box-shadow: 4px 4px 0 #b0246b; }
+.btn.pink:hover   { box-shadow: 6px 6px 0 #b0246b; }
+.btn.yellow { background: var(--yellow); color: var(--dark); box-shadow: 4px 4px 0 #a09000; }
+.btn.yellow:hover { box-shadow: 6px 6px 0 #a09000; }
+.btn.small  { font-size: 1rem; padding: 0.55rem 1.1rem; }
+
+.correct-btn { background: #22c55e !important; box-shadow: 4px 4px 0 #166534 !important; }
+.wrong-btn   { background: #ef4444 !important; box-shadow: 4px 4px 0 #991b1b !important; }
+.yes-btn     { position: relative; z-index: 2; }
+
+/* ── CHOICES ─────────────────────────────────────────────── */
+.choices {
+  display: flex; flex-wrap: wrap; gap: 0.55rem;
+  justify-content: center; margin: 0.8rem 0; max-width: 560px;
+}
+
+/* ── MEME BOX ────────────────────────────────────────────── */
+.meme-box {
+  background: rgba(255,255,255,0.07);
+  border: 3px solid var(--red); border-radius: 16px;
+  padding: 1.2rem; margin: 0.6rem auto;
+  max-width: 520px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.meme-caption {
+  font-family: 'Bangers', cursive; font-size: 1.4rem;
+  color: var(--yellow); letter-spacing: 1px; text-align: center;
+}
+.question-box { border-color: var(--yellow); max-width: 480px; }
+.final-box    { border-color: var(--yellow); max-width: 580px; }
+
+/* ── RUNAWAY NO ──────────────────────────────────────────── */
+.runaway-container {
+  position: relative;
+  width: 100%; max-width: 520px; height: 150px;
+  margin: 0.8rem auto;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── CRIMES LIST ─────────────────────────────────────────── */
+.crimes-list {
+  display: flex; flex-direction: column; gap: 0.55rem;
+  max-width: 580px; width: 100%;
+}
+.crime-item { display: flex; flex-direction: column; align-items: center; }
+.crime-btn {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,45,85,0.45);
+  color: var(--white);
+  padding: 0.7rem 1rem; border-radius: 10px;
+  font-family: 'Comic Neue', cursive; font-size: 1rem; font-weight: 700;
+  cursor: pointer; text-align: left;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+.crime-btn:hover  { background: rgba(255,45,85,0.2); border-color: var(--red); transform: scale(1.01); }
+.crime-btn.opened { background: rgba(255,45,85,0.15); border-color: var(--pink); cursor: default; }
+.tap-hint  { font-size: 0.75rem; color: #888; font-style: italic; }
+.crime-reveal { margin-top: 0.4rem; display: flex; justify-content: center; }
+
+/* ── NEWS TICKER ─────────────────────────────────────────── */
+.news-ticker {
+  width: 100vw;
+  background: var(--red); color: white;
+  font-family: 'Bangers', cursive; font-size: 1.1rem; letter-spacing: 2px;
+  padding: 0.4rem 0; white-space: nowrap; overflow: hidden;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── NEWSPAPER ───────────────────────────────────────────── */
+.newspaper {
+  background: #fff9f0; color: #111;
+  border: 4px double #333; border-radius: 4px;
+  padding: 1.2rem; max-width: 500px; width: 100%;
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.45);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.headline {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  text-align: center; color: #1a0010;
+  border-bottom: 2px solid #111; padding-bottom: 0.4rem; width: 100%;
+}
+.body-text { font-size: 0.95rem; color: #333; text-align: left; max-width: 420px; line-height: 1.55; }
+.byline    { font-size: 0.75rem; color: #888; font-style: italic; align-self: flex-end; }
+
+/* ── TAG CHIPS ───────────────────────────────────────────── */
+.tag {
+  display: inline-block; background: var(--red); color: white;
+  font-family: 'Bangers', cursive; letter-spacing: 1px;
+  padding: 0.15rem 0.7rem; border-radius: 20px;
+  font-size: 1rem; margin: 0.15rem;
+}
+
+/* ── SPIN ────────────────────────────────────────────────── */
+.spin-slow { display: inline-block; animation: spinSlow 4s linear infinite; }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ── EMOJI BURST ─────────────────────────────────────────── */
+.emoji-burst {
+  position: fixed; pointer-events: none; z-index: 999;
+  font-size: 2rem; animation: burst 1.3s ease forwards;
+}
+@keyframes burst {
+  0%   { transform: scale(0)   rotate(0deg);   opacity: 1; }
+  55%  { transform: scale(1.5) rotate(360deg); opacity: 1; }
+  100% { transform: scale(0)   rotate(720deg) translateY(-70px); opacity: 0; }
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .btn       { font-size: 1.25rem; padding: 0.7rem 1.3rem; }
+  .btn.small { font-size: 0.88rem; padding: 0.45rem 0.85rem; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.7rem; }
+  .runaway-container { height: 170px; }
+  .meme-svg { width: 160px; height: 160px; }
+}
